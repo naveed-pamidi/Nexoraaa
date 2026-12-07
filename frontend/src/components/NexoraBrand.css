@@ -1,14 +1,22 @@
 
 .nexora-brand {
     --nexora-brand-mark-height: 38px;
+
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    justify-content: flex-start;
+    gap: 9px;
     min-width: 0;
-    line-height: 0;
+    max-width: 100%;
+    width: fit-content;
+    line-height: 1;
     vertical-align: middle;
-    flex-shrink: 0;
+    flex: 0 1 auto;
+    overflow: hidden;
+    white-space: nowrap;
 }
+
+/* Logo symbol */
 
 .nexora-brand__mark {
     display: block;
@@ -20,40 +28,55 @@
     flex: 0 0 auto;
 }
 
+/* Logo wordmark */
+
 .nexora-brand__wordmark {
     display: block;
-    width: clamp(104px, 13vw, 158px);
+    width: clamp(85px, 11vw, 145px);
+    max-width: 100%;
     height: auto;
-    max-height: 32px;
+    max-height: 30px;
     object-fit: contain;
     object-position: left center;
     flex: 0 1 auto;
 }
 
+/* Compact logo */
+
 .nexora-brand--compact {
     --nexora-brand-mark-height: 30px;
-    gap: 8px;
+    gap: 7px;
 }
+
+.nexora-brand--compact .nexora-brand__wordmark {
+    width: 105px;
+    max-height: 25px;
+}
+
+/* Large logo */
 
 .nexora-brand--large {
     --nexora-brand-mark-height: 54px;
-    gap: 13px;
+    gap: 12px;
+}
+
+.nexora-brand--large .nexora-brand__wordmark {
+    width: 155px;
+    max-height: 38px;
+}
+
+/* Icon-only logo */
+
+.nexora-brand--mark-only {
+    width: var(--nexora-brand-mark-height);
+    flex: 0 0 auto;
 }
 
 .nexora-brand--mark-only .nexora-brand__mark {
     max-width: none;
 }
 
-@media (max-width: 480px) {
-    .nexora-brand--large {
-        --nexora-brand-mark-height: 42px;
-        gap: 9px;
-    }
-
-    .nexora-brand--large .nexora-brand__wordmark {
-        width: 126px;
-    }
-}
+/* Fallback logo */
 
 .nexora-brand__fallback-mark,
 .nexora-brand__fallback-text {
@@ -69,20 +92,76 @@
 .nexora-brand__fallback-mark {
     width: var(--nexora-brand-mark-height);
     height: var(--nexora-brand-mark-height);
-    border-radius: 12px;
+    flex: 0 0 auto;
+    border-radius: 10px;
     background: #e5ebdf;
     font-size: calc(var(--nexora-brand-mark-height) * 0.65);
 }
 
 .nexora-brand__fallback-text {
-    font-size: 23px;
-    letter-spacing: 2px;
+    font-size: 21px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
 }
 
 .nexora-brand--compact .nexora-brand__fallback-text {
-    font-size: 19px;
+    font-size: 18px;
 }
 
 .nexora-brand--large .nexora-brand__fallback-text {
-    font-size: 27px;
+    font-size: 25px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .nexora-brand {
+        max-width: 100%;
+    }
+
+    .nexora-brand__wordmark {
+        width: 115px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .nexora-brand {
+        gap: 6px;
+    }
+
+    .nexora-brand--compact {
+        --nexora-brand-mark-height: 28px;
+        gap: 6px;
+    }
+
+    .nexora-brand--compact .nexora-brand__wordmark {
+        width: 90px;
+        max-height: 23px;
+    }
+
+    .nexora-brand--large {
+        --nexora-brand-mark-height: 42px;
+        gap: 8px;
+    }
+
+    .nexora-brand--large .nexora-brand__wordmark {
+        width: 115px;
+        max-height: 30px;
+    }
+
+    .nexora-brand__fallback-text {
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .nexora-brand,
+    .nexora-brand img {
+        transition: none !important;
+    }
 }

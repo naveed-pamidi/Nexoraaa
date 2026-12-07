@@ -1,6 +1,5 @@
 
 import { useEffect, useState } from "react";
-
 import {
     getEducation,
     addEducation,
@@ -22,6 +21,7 @@ function Education() {
     const [formData, setFormData] = useState(emptyForm);
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
+    const [deletingId, setDeletingId] = useState(null);
 
     useEffect(() => {
         loadEducation();
@@ -30,16 +30,18 @@ function Education() {
     const loadEducation = async () => {
         try {
             const data = await getEducation();
-
-            // Support either a list or Django REST Framework pagination.
-            setEducation(Array.isArray(data) ? data : data.results || []);
+            setEducation(
+                Array.isArray(data) ? data : data.results || []
+            );
         } catch (error) {
             console.error(
                 "Load education error:",
                 error.response?.status,
                 error.response?.data || error.message
             );
-            setMessage("Unable to load education. Please check your login.");
+            setMessage(
+                "Unable to load education. Please check your login."
+            );
         }
     };
 
@@ -72,7 +74,9 @@ function Education() {
             !payload.degree ||
             !payload.start_year
         ) {
-            setMessage("Please enter institution, degree, and start year.");
+            setMessage(
+                "Please enter institution, degree, and start year."
+            );
             return;
         }
 
@@ -80,7 +84,9 @@ function Education() {
             payload.end_year !== null &&
             payload.end_year < payload.start_year
         ) {
-            setMessage("End year cannot be earlier than start year.");
+            setMessage(
+                "End year cannot be earlier than start year."
+            );
             return;
         }
 
@@ -118,7 +124,8 @@ function Education() {
                     })
                     .join(" | ");
             } else {
-                details = data || error.message || "Unknown error";
+                details =
+                    data || error.message || "Unknown error";
             }
 
             setMessage(
@@ -131,11 +138,14 @@ function Education() {
 
     const handleDelete = async (id) => {
         setMessage("");
+        setDeletingId(id);
 
         try {
             await deleteEducation(id);
+            setEducation((previous) =>
+                previous.filter((item) => item.id !== id)
+            );
             setMessage("Education deleted successfully!");
-            await loadEducation();
         } catch (error) {
             console.error(
                 "Delete education error:",
@@ -149,160 +159,318 @@ function Education() {
                     error.message
                 }`
             );
+        } finally {
+            setDeletingId(null);
         }
     };
 
     return (
-        <>
-            
+        <main className="education-page">
+            <div className="education-container">
 
-            <div className="education-page">
-                <div className="education-container">
-                    <div className="education-header">
-                        <h1>Nexora</h1>
-                        <h2>Education</h2>
-                        <p>Add your educational background.</p>
+                {/* PAGE HERO */}
+                <section className="education-hero">
+                    <div className="education-hero-content">
+                        <span className="education-eyebrow">
+                            <span className="education-eyebrow-line" />
+                            YOUR JOURNEY STARTS HERE
+                        </span>
+
+                        <h1>
+                            Your education.
+                            <em> Your foundation.</em>
+                        </h1>
+
+                        <p>
+                            Build a strong professional profile by
+                            showcasing your academic journey,
+                            qualifications, and achievements.
+                        </p>
+
+                        <div className="education-hero-stats">
+                            <div>
+                                <strong>{education.length}</strong>
+                                <span>Qualifications added</span>
+                            </div>
+
+                            <span className="education-stat-divider" />
+
+                            <div>
+                                <strong>01</strong>
+                                <span>Build your future</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <form
-                        className="education-form"
-                        onSubmit={handleSubmit}
-                    >
-                        <div className="education-grid">
-                            <div className="education-input">
-                                <label htmlFor="institution">
-                                    Institution
-                                </label>
-                                <input
-                                    id="institution"
-                                    type="text"
-                                    name="institution"
-                                    placeholder="College / University"
-                                    value={formData.institution}
-                                    onChange={handleChange}
-                                    required
-                                />
+                    <div className="education-hero-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=90"
+                            alt="University graduates celebrating"
+                        />
+
+                        <div className="education-image-overlay" />
+
+                        <div className="education-image-caption">
+                            <span className="education-image-icon">
+                                ✦
+                            </span>
+                            <span>
+                                <strong>Invest in your future</strong>
+                                <small>Every qualification matters</small>
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                {/* FORM SECTION */}
+                <section className="education-main-grid">
+                    <div className="education-form-card">
+                        <div className="education-card-heading">
+                            <div>
+                                <span className="education-section-label">
+                                    ACADEMIC DETAILS
+                                </span>
+                                <h2>Add your education</h2>
+                                <p>
+                                    Enter your qualification details below.
+                                </p>
                             </div>
 
-                            <div className="education-input">
-                                <label htmlFor="degree">Degree</label>
-                                <input
-                                    id="degree"
-                                    type="text"
-                                    name="degree"
-                                    placeholder="e.g. MCA"
-                                    value={formData.degree}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-
-                            <div className="education-input">
-                                <label htmlFor="field_of_study">
-                                    Field of Study
-                                </label>
-                                <input
-                                    id="field_of_study"
-                                    type="text"
-                                    name="field_of_study"
-                                    placeholder="e.g. Computer Science"
-                                    value={formData.field_of_study}
-                                    onChange={handleChange}
-                                />
-                            </div>
-
-                            <div className="education-input">
-                                <label htmlFor="start_year">
-                                    Start Year
-                                </label>
-                                <input
-                                    id="start_year"
-                                    type="number"
-                                    name="start_year"
-                                    placeholder="2023"
-                                    min="1900"
-                                    max="2100"
-                                    value={formData.start_year}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-
-                            <div className="education-input">
-                                <label htmlFor="end_year">
-                                    End Year
-                                </label>
-                                <input
-                                    id="end_year"
-                                    type="number"
-                                    name="end_year"
-                                    placeholder="2025"
-                                    min="1900"
-                                    max="2100"
-                                    value={formData.end_year}
-                                    onChange={handleChange}
-                                />
-                            </div>
+                            <span className="education-heading-icon">
+                                ✎
+                            </span>
                         </div>
 
-                        <div className="education-input">
-                            <label htmlFor="description">
-                                Description
-                            </label>
-                            <textarea
-                                id="description"
-                                name="description"
-                                placeholder="Describe your education..."
-                                value={formData.description}
-                                onChange={handleChange}
-                                rows="4"
-                            />
-                        </div>
-
-                        <button
-                            type="submit"
-                            className="add-button"
-                            disabled={loading}
+                        <form
+                            className="education-form"
+                            onSubmit={handleSubmit}
                         >
-                            {loading ? "Saving..." : "Add Education"}
-                        </button>
-                    </form>
+                            <div className="education-grid">
+                                <div className="education-input">
+                                    <label htmlFor="institution">
+                                        Institution *
+                                    </label>
+                                    <input
+                                        id="institution"
+                                        type="text"
+                                        name="institution"
+                                        placeholder="College / University"
+                                        value={formData.institution}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
 
-               {message && (
-    <p
-        className={`education-message ${
-            message.toLowerCase().includes("successfully")
-                ? "success"
-                : "error"
-        }`}
-        role="status"
-    >
-        {message}
-    </p>
-)}
+                                <div className="education-input">
+                                    <label htmlFor="degree">
+                                        Degree *
+                                    </label>
+                                    <input
+                                        id="degree"
+                                        type="text"
+                                        name="degree"
+                                        placeholder="e.g. MCA, B.Tech, B.Com"
+                                        value={formData.degree}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
 
-                    <div className="education-list">
-                        <h2>Your Education</h2>
+                                <div className="education-input">
+                                    <label htmlFor="field_of_study">
+                                        Field of Study
+                                    </label>
+                                    <input
+                                        id="field_of_study"
+                                        type="text"
+                                        name="field_of_study"
+                                        placeholder="e.g. Computer Science"
+                                        value={formData.field_of_study}
+                                        onChange={handleChange}
+                                    />
+                                </div>
 
-                        {education.length === 0 ? (
-                            <p className="empty-text">
-                                No education added yet.
+                                <div className="education-input">
+                                    <label htmlFor="start_year">
+                                        Start Year *
+                                    </label>
+                                    <input
+                                        id="start_year"
+                                        type="number"
+                                        name="start_year"
+                                        placeholder="2023"
+                                        min="1900"
+                                        max="2100"
+                                        value={formData.start_year}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
+
+                                <div className="education-input">
+                                    <label htmlFor="end_year">
+                                        End Year
+                                    </label>
+                                    <input
+                                        id="end_year"
+                                        type="number"
+                                        name="end_year"
+                                        placeholder="2026 (optional)"
+                                        min="1900"
+                                        max="2100"
+                                        value={formData.end_year}
+                                        onChange={handleChange}
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="education-input education-description">
+                                <label htmlFor="description">
+                                    Description
+                                </label>
+                                <textarea
+                                    id="description"
+                                    name="description"
+                                    placeholder="Add achievements, coursework, projects, or other academic details..."
+                                    value={formData.description}
+                                    onChange={handleChange}
+                                    rows="4"
+                                />
+                            </div>
+
+                            <button
+                                type="submit"
+                                className="add-button"
+                                disabled={loading}
+                            >
+                                {loading ? (
+                                    "Saving..."
+                                ) : (
+                                    <>
+                                        <span>+</span>
+                                        Add Education
+                                    </>
+                                )}
+                            </button>
+                        </form>
+
+                        {message && (
+                            <p
+                                className={`education-message ${
+                                    message.toLowerCase().includes(
+                                        "successfully"
+                                    )
+                                        ? "success"
+                                        : "error"
+                                }`}
+                                role="status"
+                            >
+                                {message}
                             </p>
-                        ) : (
-                            education.map((item) => (
-                                <div
+                        )}
+                    </div>
+
+                    {/* SIDE INFORMATION */}
+                    <aside className="education-side-card">
+                        <div className="education-side-icon">✦</div>
+
+                        <span className="education-section-label">
+                            PROFILE BUILDING
+                        </span>
+
+                        <h2>Make your qualifications stand out.</h2>
+
+                        <p>
+                            Employers use your education details to
+                            understand your academic background and
+                            qualifications.
+                        </p>
+
+                        <div className="education-tips">
+                            <div>
+                                <span>01</span>
+                                <p>Enter your official institution name.</p>
+                            </div>
+
+                            <div>
+                                <span>02</span>
+                                <p>Choose the correct degree and study field.</p>
+                            </div>
+
+                            <div>
+                                <span>03</span>
+                                <p>Add achievements and relevant projects.</p>
+                            </div>
+                        </div>
+
+                        <div className="education-side-footer">
+                            NEXORA · BUILD YOUR FUTURE
+                        </div>
+                    </aside>
+                </section>
+
+                {/* EDUCATION HISTORY */}
+                <section className="education-list-section">
+                    <div className="education-list-heading">
+                        <div>
+                            <span className="education-section-label">
+                                YOUR ACADEMIC JOURNEY
+                            </span>
+                            <h2>Your education history</h2>
+                            <p>
+                                All your saved qualifications in one place.
+                            </p>
+                        </div>
+
+                        <span className="education-count">
+                            {education.length}{" "}
+                            {education.length === 1
+                                ? "QUALIFICATION"
+                                : "QUALIFICATIONS"}
+                        </span>
+                    </div>
+
+                    {education.length === 0 ? (
+                        <div className="education-empty">
+                            <div className="education-empty-icon">＋</div>
+                            <h3>No education added yet</h3>
+                            <p>
+                                Add your first qualification using the form
+                                above. Your academic journey starts here.
+                            </p>
+                        </div>
+                    ) : (
+                        <div className="education-list">
+                            {education.map((item) => (
+                                <article
                                     className="education-item"
                                     key={item.id}
                                 >
-                                    <div>
+                                    <div className="education-item-icon">
+                                        ✦
+                                    </div>
+
+                                    <div className="education-item-content">
                                         <h3>{item.degree}</h3>
+
                                         <h4>{item.institution}</h4>
-                                        <p>{item.field_of_study}</p>
-                                        <p>
-                                            {item.start_year} -{" "}
+
+                                        {item.field_of_study && (
+                                            <p className="education-field">
+                                                {item.field_of_study}
+                                            </p>
+                                        )}
+
+                                        <span className="education-years">
+                                            {item.start_year} –{" "}
                                             {item.end_year || "Present"}
-                                        </p>
-                                        <p>{item.description}</p>
+                                        </span>
+
+                                        {item.description && (
+                                            <p className="education-item-description">
+                                                {item.description}
+                                            </p>
+                                        )}
                                     </div>
 
                                     <button
@@ -311,16 +479,27 @@ function Education() {
                                         onClick={() =>
                                             handleDelete(item.id)
                                         }
+                                        disabled={deletingId === item.id}
                                     >
-                                        Delete
+                                        {deletingId === item.id
+                                            ? "Deleting..."
+                                            : "Delete"}
                                     </button>
-                                </div>
-                            ))
-                        )}
-                    </div>
-                </div>
+                                </article>
+                            ))}
+                        </div>
+                    )}
+                </section>
+
+                {/* FOOTER */}
+                <footer className="education-footer">
+                    <strong>NEXORA.</strong>
+                    <span>
+                        Your education is the beginning of your story.
+                    </span>
+                </footer>
             </div>
-        </>
+        </main>
     );
 }
 

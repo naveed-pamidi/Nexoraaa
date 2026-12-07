@@ -1,3 +1,4 @@
+
 import RecruiterRegister from "./pages/RecruiterRegister";
 import RecruiterVerifyEmailOTP from "./pages/RecruiterVerifyEmailOTP";
 import InitialAdminSetup from "./pages/InitialAdminSetup";
@@ -43,6 +44,7 @@ import ActivityHistory from "./pages/ActivityHistory";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import Sidebar from "./components/Sidebar";
+import Navbar from "./components/Navbar";
 
 import "./App.css";
 
@@ -72,7 +74,14 @@ function ProtectedPage({ children }) {
                 isCollapsed={sidebarCollapsed}
                 onToggleCollapse={toggleSidebarCollapse}
             />
-            <main className="main-content">{children}</main>
+
+            <div className="app-main">
+                <Navbar />
+
+                <main className="main-content">
+                    {children}
+                </main>
+            </div>
         </div>
     );
 }
@@ -94,19 +103,70 @@ function App() {
                 <Route path="/initial-admin-setup" element={<InitialAdminSetup />} />
 
                 {/* Student portal */}
-                <Route path="/dashboard" element={<ProtectedRoute><ProtectedPage><Dashboard /></ProtectedPage></ProtectedRoute>} />
-                <Route path="/profile" element={<ProtectedRoute><ProtectedPage><Profile /></ProtectedPage></ProtectedRoute>} />
-                <Route path="/education" element={<ProtectedRoute><ProtectedPage><Education /></ProtectedPage></ProtectedRoute>} />
-                <Route path="/skills" element={<ProtectedRoute><ProtectedPage><Skills /></ProtectedPage></ProtectedRoute>} />
-                <Route path="/experience" element={<ProtectedRoute><ProtectedPage><Experience /></ProtectedPage></ProtectedRoute>} />
-                <Route path="/resume" element={<ProtectedRoute><ProtectedPage><Resume /></ProtectedPage></ProtectedRoute>} />
-                <Route path="/resume/:id/analysis" element={<ProtectedRoute><ProtectedPage><ResumeAnalysis /></ProtectedPage></ProtectedRoute>} />
-                <Route path="/jobs" element={<ProtectedRoute><ProtectedPage><Jobs /></ProtectedPage></ProtectedRoute>} />
-                <Route path="/skill-gap" element={<ProtectedRoute><ProtectedPage><SkillGap /></ProtectedPage></ProtectedRoute>} />
-                <Route path="/my-applications" element={<ProtectedRoute><ProtectedPage><MyApplications /></ProtectedPage></ProtectedRoute>} />
-                <Route path="/ai-interview" element={<ProtectedRoute><ProtectedPage><AIInterview /></ProtectedPage></ProtectedRoute>} />
-                <Route path="/interview-history" element={<ProtectedRoute><ProtectedPage><InterviewHistory /></ProtectedPage></ProtectedRoute>} />
-                <Route path="/activity-history" element={<ProtectedRoute><ProtectedPage><ActivityHistory /></ProtectedPage></ProtectedRoute>} />
+                <Route
+                    path="/dashboard"
+                    element={<ProtectedRoute><ProtectedPage><Dashboard /></ProtectedPage></ProtectedRoute>}
+                />
+
+                <Route
+                    path="/profile"
+                    element={<ProtectedRoute><ProtectedPage><Profile /></ProtectedPage></ProtectedRoute>}
+                />
+
+                <Route
+                    path="/education"
+                    element={<ProtectedRoute><ProtectedPage><Education /></ProtectedPage></ProtectedRoute>}
+                />
+
+                <Route
+                    path="/skills"
+                    element={<ProtectedRoute><ProtectedPage><Skills /></ProtectedPage></ProtectedRoute>}
+                />
+
+                <Route
+                    path="/experience"
+                    element={<ProtectedRoute><ProtectedPage><Experience /></ProtectedPage></ProtectedRoute>}
+                />
+
+                <Route
+                    path="/resume"
+                    element={<ProtectedRoute><ProtectedPage><Resume /></ProtectedPage></ProtectedRoute>}
+                />
+
+                <Route
+                    path="/resume/:id/analysis"
+                    element={<ProtectedRoute><ProtectedPage><ResumeAnalysis /></ProtectedPage></ProtectedRoute>}
+                />
+
+                <Route
+                    path="/jobs"
+                    element={<ProtectedRoute><ProtectedPage><Jobs /></ProtectedPage></ProtectedRoute>}
+                />
+
+                <Route
+                    path="/skill-gap"
+                    element={<ProtectedRoute><ProtectedPage><SkillGap /></ProtectedPage></ProtectedRoute>}
+                />
+
+                <Route
+                    path="/my-applications"
+                    element={<ProtectedRoute><ProtectedPage><MyApplications /></ProtectedPage></ProtectedRoute>}
+                />
+
+                <Route
+                    path="/ai-interview"
+                    element={<ProtectedRoute><ProtectedPage><AIInterview /></ProtectedPage></ProtectedRoute>}
+                />
+
+                <Route
+                    path="/interview-history"
+                    element={<ProtectedRoute><ProtectedPage><InterviewHistory /></ProtectedPage></ProtectedRoute>}
+                />
+
+                <Route
+                    path="/activity-history"
+                    element={<ProtectedRoute><ProtectedPage><ActivityHistory /></ProtectedPage></ProtectedRoute>}
+                />
 
                 {/* Billing - student and recruiter */}
                 <Route
@@ -180,6 +240,8 @@ function App() {
                         </RoleRoute>
                     }
                 />
+
+                {/* Unknown routes */}
                 <Route path="*" element={<Navigate to="/login" replace />} />
             </Routes>
 

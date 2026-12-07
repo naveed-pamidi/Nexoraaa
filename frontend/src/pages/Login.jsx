@@ -73,126 +73,156 @@ function Login() {
 
   return (
     <div className="auth-page">
-      <div className="auth-card">
-        <div className="brand-header">
-          <h1 className="logo">Nexora</h1>
+
+      {/* Left image section */}
+      <section className="auth-visual">
+        <img
+          className="auth-visual-image"
+          src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85"
+          alt="Professionals collaborating in a modern workplace"
+        />
+
+        <div className="auth-visual-overlay" />
+
+        <div className="visual-content">
+          <div className="visual-brand">
+            <span className="visual-brand-icon">N</span>
+            <span>Nexora</span>
+          </div>
+
+          <div className="visual-message">
+            <span className="visual-tag">YOUR CAREER STARTS HERE</span>
+
+            <h1>
+              Discover your
+              <br />
+              next <span>big opportunity.</span>
+            </h1>
+
+            <p>
+              Connect with opportunities, showcase your skills
+              and build the career you've always wanted.
+            </p>
+
+            <div className="visual-points">
+              <span>✓ Find meaningful opportunities</span>
+              <span>✓ Build your professional profile</span>
+              <span>✓ Prepare with AI-powered tools</span>
+            </div>
+          </div>
+
+          <div className="visual-footer">
+            <span>Build your future with Nexora.</span>
+            <span>Careers. Connections. Growth.</span>
+          </div>
         </div>
+      </section>
 
-        <p className="subtitle">
-          Welcome back! Please enter your details.
-        </p>
+      {/* Right login section */}
+      <section className="auth-form-section">
+        <div className="auth-card">
 
-        <form onSubmit={handleSubmit}>
-          <div className="input-group">
-            <label htmlFor="email">Email Address</label>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              placeholder="you@example.com"
-              value={formData.email}
-              onChange={handleChange}
-              autoComplete="email"
-              required
-            />
+          <div className="brand-header">
+            <h1 className="logo">Nexora<span>.</span></h1>
+            <span className="login-label">WELCOME BACK</span>
           </div>
 
-          <div className="input-group">
-            <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              name="password"
-              placeholder="••••••••"
-              value={formData.password}
-              onChange={handleChange}
-              autoComplete="current-password"
-              required
-            />
+          <p className="subtitle">
+            Sign in to continue your professional journey.
+          </p>
+
+          <form onSubmit={handleSubmit}>
+            <div className="input-group">
+              <label htmlFor="email">Email Address</label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                value={formData.email}
+                onChange={handleChange}
+                autoComplete="email"
+                required
+              />
+            </div>
+
+            <div className="input-group">
+              <label htmlFor="password">Password</label>
+              <input
+                id="password"
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                value={formData.password}
+                onChange={handleChange}
+                autoComplete="current-password"
+                required
+              />
+            </div>
+
+            <div className="forgot-password-row">
+              <button
+                type="button"
+                onClick={() => navigate("/forgot-password")}
+              >
+                Forgot Password?
+              </button>
+            </div>
+
+            <button
+              type="submit"
+              className="auth-button"
+              disabled={loading}
+            >
+              {loading ? "Signing in..." : "Sign In"}
+              {!loading && <span>→</span>}
+            </button>
+          </form>
+
+          {message.text && (
+            <div className={`message-banner ${message.type}`}>
+              {message.text}
+            </div>
+          )}
+
+          <div className="divider">
+            <span>OR CONTINUE WITH</span>
           </div>
 
-          <div style={{ textAlign: "right", marginBottom: "16px" }}>
+          <GoogleSignInButton onSuccess={handleGoogleSuccess} />
+
+          <div className="signup-section">
+            <p>Don't have an account?</p>
             <button
               type="button"
-              onClick={() => navigate("/forgot-password")}
-              style={{
-                background: "none",
-                border: "none",
-                color: "#6366f1",
-                cursor: "pointer",
-                fontSize: "14px",
-                fontWeight: "600",
-                padding: "4px 0",
-              }}
+              className="secondary-button"
+              onClick={() => navigate("/register")}
             >
-              Forgot Password?
+              Create Account
             </button>
           </div>
 
-          <button
-            type="submit"
-            className="auth-button"
-            disabled={loading}
-          >
-            {loading ? "Signing in..." : "Sign In"}
-          </button>
-        </form>
+          <div className="recruiter-section">
+            <div className="recruiter-icon">✦</div>
+            <div className="recruiter-content">
+              <strong>Hiring talent for your company?</strong>
+              <span>Access your recruiter workspace.</span>
+            </div>
 
-        {message.text && (
-          <div className={`message-banner ${message.type}`}>
-            {message.text}
+            <button
+              type="button"
+              onClick={() => navigate("/hr/login")}
+            >
+              Recruiter Login →
+            </button>
           </div>
-        )}
 
-        <div className="divider">
-          <span>or continue with</span>
-        </div>
-
-        <GoogleSignInButton onSuccess={handleGoogleSuccess} />
-
-        <p className="switch-text">
-          Don't have an account?
-        </p>
-
-        <button
-          type="button"
-          className="secondary-button"
-          onClick={() => navigate("/register")}
-        >
-          Create Account
-        </button>
-
-        <div style={{
-          marginTop: "24px",
-          paddingTop: "18px",
-          borderTop: "1px solid #e8e8e2",
-          textAlign: "center",
-        }}>
-          <p style={{
-            fontSize: "13px",
-            color: "#777",
-            marginBottom: "8px",
-          }}>
-            Hiring talent for your company?
+          <p className="auth-copyright">
+            © {new Date().getFullYear()} Nexora. All rights reserved.
           </p>
 
-          <button
-            type="button"
-            onClick={() => navigate("/hr/login")}
-            style={{
-              background: "none",
-              border: "none",
-              color: "#315c45",
-              fontSize: "14px",
-              fontWeight: "700",
-              cursor: "pointer",
-              padding: "6px",
-            }}
-          >
-            Recruiter? Sign in here →
-          </button>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

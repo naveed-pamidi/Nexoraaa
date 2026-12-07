@@ -1,62 +1,171 @@
 
-.navbar {
+.nexora-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
     width: 100%;
-    min-height: 65px;
-    padding: 0 40px;
-    background: white;
+    background: rgba(250, 251, 247, 0.96);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid #e7ebe3;
+    box-shadow: 0 3px 16px rgba(30, 54, 39, 0.04);
+}
+
+.navbar-container {
+    min-height: 74px;
+    padding: 0 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    gap: 20px;
 }
 
-.navbar-logo {
-    font-size: 25px;
-    font-weight: 700;
-    color: #2563eb;
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
 }
 
-.navbar-links {
+.navbar-right {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 24px;
 }
 
-.navbar-links a {
-    text-decoration: none;
-    color: #374151;
-    font-weight: 500;
-}
-
-.navbar-links a:hover {
-    color: #2563eb;
-}
-
-.logout-button {
-    padding: 9px 16px;
-    border: none;
-    border-radius: 7px;
-    background: #dc2626;
-    color: white;
+.navbar-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #788477;
+    font-size: 12px;
     font-weight: 600;
-    cursor: pointer;
 }
 
-.logout-button:hover {
-    background: #b91c1c;
+.navbar-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #78a36b;
+    box-shadow: 0 0 0 4px #eaf1e6;
 }
 
-@media (max-width: 700px) {
+.navbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 13px 7px 7px;
+    border: 1px solid #e6ebe2;
+    border-radius: 12px;
+    background: #ffffff;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
 
-    .navbar {
-        padding: 15px 20px;
-        flex-direction: column;
-        gap: 15px;
+.navbar-profile:hover {
+    background: #f2f6ef;
+    border-color: #bdcdb8;
+}
+
+.navbar-avatar {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #294d36, #829a70);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.navbar-profile-label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.navbar-profile-label strong {
+    color: #304235;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.navbar-profile-label small {
+    color: #89958a;
+    font-size: 10px;
+}
+
+.navbar-profile:focus-visible,
+.navbar-brand:focus-visible {
+    outline: 3px solid #a8c49c;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .navbar-container {
+        min-height: 65px;
+        padding: 0 15px;
     }
 
-    .navbar-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
+    .navbar-right {
+        gap: 12px;
+    }
+
+    .navbar-status {
+        display: none;
+    }
+
+    .navbar-profile-label {
+        display: none;
+    }
+
+    .navbar-profile {
+        padding: 5px;
+    }
+
+    .navbar-avatar {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+/* Prevent Nexora Navbar overflow */
+
+.nexora-navbar {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.navbar-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.navbar-brand {
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 1 auto;
+    overflow: hidden;
+}
+
+.navbar-brand .nexora-brand {
+    max-width: 100%;
+}
+
+.navbar-right {
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+    .navbar-container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .navbar-brand .nexora-brand__wordmark {
+        width: 90px;
     }
 }
